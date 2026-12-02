@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>收支记账</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <h1 class="page-title">收支记账</h1>
+    <div class="month-switch">
+      <button id="prevMonth" class="month-btn" type="button" aria-label="上个月">‹</button>
+      <span id="monthLabel" class="month-label">2026年12月</span>
+      <button id="nextMonth" class="month-btn" type="button" aria-label="下个月">›</button>
+    </div>
+  </header>
+
+  <section class="card summary-card" aria-label="月度汇总">
+    <div class="balance-block">
+      <div class="balance-label">本月结余</div>
+      <div id="balanceAmount" class="balance-amount">¥0</div>
+    </div>
+    <div class="summary-row">
+      <div class="summary-col">
+        <div class="summary-label">本月收入</div>
+        <div id="incomeAmount" class="summary-amount income">+¥0</div>
+      </div>
+      <div class="summary-divider" aria-hidden="true"></div>
+      <div class="summary-col">
+        <div class="summary-label">本月支出</div>
+        <div id="expenseAmount" class="summary-amount expense">−¥0</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card form-card" aria-label="记一笔">
+    <h2 id="formTitle" class="section-title">记一笔</h2>
+
+    <div class="type-segment" role="group" aria-label="收支类型">
+      <button id="typeExpense" class="type-btn active" type="button" data-type="expense">支出</button>
+      <button id="typeIncome" class="type-btn" type="button" data-type="income">收入</button>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="amountInput">金额</label>
+      <div class="amount-wrap">
+        <span id="amountSign" class="amount-sign">− ¥</span>
+        <input id="amountInput" class="input amount-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00">
+      </div>
+      <p id="amountError" class="field-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <span class="field-label" id="categoryLabel">分类</span>
+      <div id="categoryPills" class="category-pills" role="group" aria-labelledby="categoryLabel"></div>
+    </div>
+
+    <div class="field-row">
+      <div class="field field-half">
+        <label class="field-label" for="dateInput">日期</label>
+        <input id="dateInput" class="input" type="date">
+      </div>
+      <div class="field field-half">
+        <label class="field-label" for="noteInput">备注（可选）</label>
+        <input id="noteInput" class="input" type="text" maxlength="50" placeholder="写点什么…" autocomplete="off">
+      </div>
+    </div>
+
+    <button id="saveBtn" class="btn-primary" type="button">保存</button>
+    <button id="cancelEditBtn" class="btn-secondary" type="button" hidden>取消编辑</button>
+  </section>
+
+  <section class="card stats-card" aria-label="分类统计">
+    <h2 class="section-title">本月支出分类</h2>
+    <div id="statsList" class="stats-list"></div>
+    <p id="statsEmpty" class="stats-empty" hidden>本月还没有支出</p>
+  </section>
+
+  <section class="card list-card" aria-label="账单">
+    <h2 class="section-title">账单</h2>
+    <div id="billList" class="bill-list"></div>
+    <div id="billEmpty" class="empty-state" hidden>
+      <div class="empty-ring" aria-hidden="true"><span>¥</span></div>
+      <p class="empty-main">本月还没有账单，记第一笔吧</p>
+      <p class="empty-sub">记下第一笔，看看钱都去哪了</p>
+      <button id="emptyAddBtn" class="btn-secondary" type="button">记一笔</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
