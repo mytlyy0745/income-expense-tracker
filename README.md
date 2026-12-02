@@ -34,7 +34,8 @@
 
 ## 目录结构
 
-index.html / styles.css / app.js / README.md
+- index.html / styles.css / app.js / README.md（应用本体）
+- SPEC.md / DESIGN.md（产品方案与设计文档）
 
 ## License
 
